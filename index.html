@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>solaris.lol — Official Website</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{--accent:#a78bfa;--bg:#08080c}
+
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:white;
+    font-family:Inter,sans-serif;
+    overflow-x:hidden;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(ellipse at 50% 40%,#38245d55,transparent 55%),
+    radial-gradient(ellipse at 10% 90%,#28205a33,transparent 50%),
+    #08080c;
+}
+
+.grid{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background-image:
+    linear-gradient(#ffffff08 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+    background-size:55px 55px;
+    mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+nav{
+    height:85px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 9%;
+    border-bottom:1px solid #ffffff12;
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-1px;
+}
+
+.logo span{color:var(--accent)}
+
+.nav-status{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#999;
+    font-size:12px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    background:#9c7cff;
+    border-radius:50%;
+    box-shadow:0 0 12px #9c7cff;
+}
+
+main{
+    min-height:calc(100vh - 85px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.content{
+    max-width:750px;
+    animation:appear 1s ease both;
+}
+
+.tag{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 15px;
+    border:1px solid #a78bfa44;
+    background:#a78bfa12;
+    border-radius:50px;
+    color:#c4b5fd;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    margin-bottom:30px;
+}
+
+h1{
+    font-size:clamp(55px,10vw,100px);
+    font-weight:900;
+    letter-spacing:-7px;
+    line-height:1;
+    margin-bottom:25px;
+}
+
+h1 span{
+    background:linear-gradient(120deg,#fff,#b9a3ff,#8059df);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.description{
+    color:#92909d;
+    font-size:15px;
+    line-height:1.9;
+    max-width:490px;
+    margin:0 auto 38px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    padding:17px 26px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:800;
+    transition:.25s ease;
+}
+
+.primary{
+    color:#100b1d;
+    background:linear-gradient(135deg,#c4b5fd,#9670ef);
+    box-shadow:0 0 30px #9670ef33;
+}
+
+.secondary{
+    color:white;
+    border:1px solid #ffffff25;
+    background:#ffffff08;
+}
+
+.button:hover{
+    transform:translateY(-4px);
+    filter:brightness(1.12);
+}
+
+.primary:hover{box-shadow:0 8px 40px #9670ef66}
+
+.secondary:hover{
+    background:#ffffff15;
+    border-color:#a78bfa88;
+}
+
+footer{
+    position:absolute;
+    bottom:25px;
+    left:0;
+    width:100%;
+    text-align:center;
+    color:#55535f;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:600px){
+    nav{padding:0 6%}
+    h1{letter-spacing:-4px}
+    .description{font-size:14px}
+    .buttons{flex-direction:column}
+    .button{width:100%}
+    footer{position:relative;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+
+<nav>
+    <div class="logo">SOLARIS<span>.LOL</span></div>
+    <div class="nav-status">
+        <div class="dot"></div>
+        OFFICIAL WEBSITE
+    </div>
+</nav>
+
+<main>
+    <div class="content">
+        <div class="tag">
+            <span class="dot"></span>
+            THE OFFICIAL SOLARIS WEBSITE
+        </div>
+
+        <h1>SOLARIS<span>.LOL</span></h1>
+
+        <p class="description">
+            Welcome to Solaris. Explore our projects,
+            download Monkeware and join our community.
+            Everything Solaris, all in one place.
+        </p>
+
+        <div class="buttons">
+            <a class="button primary" href="YOUR_DOWNLOAD_LINK">
+                ↓ &nbsp; MONKEWARE DOWNLOAD
+            </a>
+
+            <a class="button secondary"
+               href="YOUR_DISCORD_INVITE"
+               target="_blank" rel="noopener">
+                DISCORD SERVER &nbsp; ↗
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2026 SOLARIS.LOL — ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>
