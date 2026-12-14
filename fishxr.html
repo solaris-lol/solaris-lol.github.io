@@ -1,0 +1,283 @@
+// i am 100% aware the site is AI but i am still learning for now.
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FishXR</title>
+<meta name="claude:search" content="FishXR is a VR maker's site for browser and Quest games. The background is a 3D gorilla made of about two million tiny dots, shaded like a stipple drawing. It is elastic: hover near its hands, feet, head or body and pull, and it stretches and snaps back. It turns toward your cursor, dots glow orange where you move, and it jolts when you click. Features Modded Jilla, an arm-swinging WebXR game, plus project list and about sections. Dark with bone-white type and orange accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono&display=swap">
+<style>
+:root{--bg:#0b0c0a;--ink:#ece9df;--mute:#8f8e84;--line:rgba(236,233,223,.16);--hot:#ff6a3d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.05rem/1.6 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+#dots{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav,main,footer{position:relative;z-index:2}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) clamp(18px,4vw,48px) 16px}
+.logo{font-weight:800;letter-spacing:-.04em;font-size:1.3rem;text-decoration:none}.logo i{font-style:normal;color:var(--hot)}
+nav div{display:flex;gap:clamp(14px,3vw,34px)}
+a{color:inherit}
+nav a:not(.logo),.lab,dt{font:.72rem 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+nav a:not(.logo){opacity:.7;transition:opacity .3s,color .3s}nav a:not(.logo):hover{opacity:1;color:var(--hot)}
+.lab{color:var(--hot);display:block;margin-bottom:1.2rem}
+section,.hero{padding:clamp(80px,14vh,150px) clamp(18px,4vw,48px)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,6vh,60px);pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+h1,h2{text-shadow:0 0 30px var(--bg),0 0 8px var(--bg)}
+h1{font-weight:800;font-size:clamp(5.2rem,25vw,23rem);line-height:.78;letter-spacing:-.07em;margin-left:-.04em}
+h1 i{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--hot);text-shadow:none}
+.bar{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:flex-end;margin-top:2.2rem}
+.bar p{max-width:34ch;color:#c5c3b8}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}.bar .btns{margin:0}
+.btn{font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:rgba(11,12,10,.55);backdrop-filter:blur(8px);padding:.75em 1.35em;border-radius:99px;text-decoration:none;display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.btn:hover{transform:translateY(-3px);border-color:var(--hot)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#1d0a03;font-weight:600}
+h2{font-weight:700;font-size:clamp(2.3rem,7vw,6rem);line-height:.95;letter-spacing:-.045em;max-width:15ch}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:clamp(3rem,8vh,6rem)}
+.lab+.two{margin-top:0}
+.two p{color:#cfcdc2;max-width:48ch}.two p+p{margin-top:1rem}
+.tag{font:.72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:1rem;display:block}
+dl{margin-top:2rem}
+dl div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--line)}
+dt{color:var(--hot);padding-top:.25rem}dd{color:#cfcdc2}
+.row{display:grid;grid-template-columns:3.2rem 1fr auto;gap:1rem;align-items:baseline;padding:1.5rem 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .45s cubic-bezier(.2,.7,.2,1),color .3s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{padding-left:1rem;color:var(--hot)}
+.row b{font-weight:600;font-size:clamp(1.5rem,4.5vw,3.4rem);letter-spacing:-.035em;line-height:1.05}
+.row span{font:.72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.row em{font-style:normal;color:var(--hot)}
+footer{padding:clamp(70px,12vh,140px) clamp(18px,4vw,48px) 40px}
+footer h2{max-width:none;font-size:clamp(3.5rem,16vw,14rem);line-height:.85}
+.links{display:flex;flex-wrap:wrap;gap:1.6rem;margin:2rem 0 3rem}
+.links a{font-size:1.3rem;text-decoration:none;border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+.links a:hover{color:var(--hot);border-color:var(--hot)}
+small{color:var(--mute);font:.72rem 'JetBrains Mono',monospace}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:760px){.two{grid-template-columns:1fr}.row{grid-template-columns:2.4rem 1fr}.row span:last-child{grid-column:2}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="dots"></canvas>
+<nav><a class="logo" href="#top">Fish<i>XR</i></a><div><a href="#play">Play</a><a href="#games">Games</a><a href="#about">About</a><a href="#hi">Contact</a></div></nav>
+<main id="top">
+<header class="hero">
+  <span class="lab rv">VR games · Quest · no install</span>
+  <h1 class="rv">Fish<i>XR</i></h1>
+  <div class="bar rv">
+    <p>VR games that run from a link. Grab the gorilla behind this page. Just hover near it and pull.</p>
+    <div class="btns"><a class="btn hot" href="#play">Play Modded Jilla</a><a class="btn" href="#about">About</a></div>
+  </div>
+</header>
+
+<section id="play">
+  <span class="lab rv">01 — Play</span>
+  <div class="two rv">
+    <div><h2>Modded Gilla</h2><span class="tag">by gillaxr</span></div>
+    <div>
+      <p>An arm-swinging gorilla VR game that opens straight from a link. Run it in a desktop browser, or open it in the Quest browser and use the VR button in the game.</p>
+      <div class="btns"><a class="btn hot" href="https://claude.ai/artifact/AcEvgAfGNrY1xX9Faf4JdE" target="_blank" rel="noopener">Play now</a></div>
+      <dl><div><dt>Runs on</dt><dd>Desktop browser, Quest browser (WebXR)</dd></div><div><dt>Online</dt><dd>Lobbies need the game server, so this copy plays solo</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <span class="lab rv">02 — Games</span>
+  <div class="rv">
+    <a class="row" href="#play"><span>01</span><b>Modded Jilla</b><span><em>● Playable</em> · WebXR</span></a>
+    <a class="row" href="#hi"><span>02</span><b>Next one</b><span>In the works</span></a>
+  </div>
+</section>
+
+<section id="about">
+  <span class="lab rv">03 — About</span>
+  <div class="two rv">
+    <h2>About me</h2>
+    <div>
+      <p>I'm a WebXR developer aiming to build the best web games for VR & PC..</p>
+      <p>Most of my projects get scrapped within a day, so the ones that make it out are good..</p>
+      <dl><div><dt>Making</dt><dd>WebXR games, mods, VR tools</dd></div><div><dt>Using</dt><dd>three.js, JavaScript and a Quest 3S</dd></div><div><dt>Lately</dt><dd>Arm locomotion. Mostly arms.</dd></div></dl>
+    </div>
+  </div>
+  <div class="two rv">
+    <h2>About FishXR</h2>
+    <div>
+      <p>FishXR is the name on everything I make for headsets. The rule is simple: if it can’t run from a link on a standalone Quest, it isn’t done.</p>
+      <p>No PC, no store page, no download. Open it, hit the VR button, you’re in.</p>
+      <dl><div><dt>Runs on</dt><dd>Quest browser, desktop, phones</dd></div><div><dt>Input</dt><dd>Controllers, mouse, touch</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="hi">
+  <h2 class="rv">Say hi.</h2>
+  <div class="links rv"><a href="#">Discord</a><a href="#">YouTube</a><a href="#">GitHub</a></div>
+  <small>© 2026 FishXR</small>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(()=>{
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+// soft-body gorilla made of ~2 million dots: skinned, lit and projected on the GPU
+const cv=document.getElementById('dots'),gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:true});
+if(!gl)return;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const COARSE=matchMedia('(pointer:coarse)').matches||innerWidth<700,N=COARSE?650000:2000000,ND=COARSE?60000:200000,NM=N-ND;
+const REL=[[-1,0,0],[0,0,.35],[0,0,-.13],[0,-.3,.57],[0,.3,.57],[1,-.12,.31],[1,.12,.31]], // [parent, dx, dy] in body units
+ KK=[14,70,90,55,55,80,80],ZZ=[.22,.25,.18,.16,.16,.2,.2],GR=[.16,.12,.14,.09,.09,.09,.09],Kg=220,Cg=20.7,
+ RB=[[0,.27],[0,.62],[0,.14],[-.3,.84],[.3,.84],[-.12,.93],[.12,.93]];
+let S,cx,top,P=[],held=-1,lx=0,ly=0,last=0,W,H,dpr,dens=1,px=-1e3,py=-1e3,tx=-1e3,ty=-1e3,burst=[0,0,-9];
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);
+ S=Math.min(H*.86,W*1.1);cx=W>800?W*.7:W*.5;top=H*.07;held=-1;P=[];
+ REL.forEach(([pa,dx,dy])=>{const q=P[pa];P.push({x:(q?q.x:cx)+dx*S,y:(q?q.y:top+.27*S)+dy*S,vx:0,vy:0})});
+ dens=Math.min(2.5,1.2/((NM*.5)/(.38*S*S*dpr*dpr)))}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(px<-900){px=tx;py=ty}});
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;burst=[e.clientX,e.clientY,performance.now()*.001];
+ P[0].vy+=S*2.2;P[2].vy+=S*3;P[3].vy-=S*1.5;P[4].vy-=S*1.5});
+
+// every part springs toward its parent; hovering near a part grabs it and pulls
+function step(dt,t){
+ for(let i=0;i<7;i++){const p=P[i],[pa,dx,dy]=REL[i],q=P[pa];
+  const gx=(q?q.x:cx+lx*S*.02)+dx*S,gy=(q?q.y:top+.27*S+Math.sin(t*1.5)*S*.004)+dy*S;
+  const K=KK[i],C=2*Math.sqrt(K)*ZZ[i];let ax=-K*(p.x-gx),ay=-K*(p.y-gy);
+  if(q){q.vx-=ax*.25*dt;q.vy-=ay*.25*dt}
+  ax-=C*p.vx;ay-=C*p.vy;
+  if(held===i){ax+=Kg*(px-p.x)-Cg*p.vx;ay+=Kg*(py-p.y)-Cg*p.vy}
+  p.vx+=ax*dt;p.vy+=ay*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(held===i){const ox=p.x-gx,oy=p.y-gy,L=Math.hypot(ox,oy),M=S*.5;if(L>M){p.x=gx+ox/L*M;p.y=gy+oy/L*M}}}
+}
+function grab(){
+ if(px<-900){held=-1;return}
+ if(held<0){let bd=1;for(let i=0;i<7;i++){const d=Math.hypot(px-P[i].x,py-P[i].y)/(GR[i]*S);if(d<bd){bd=d;held=i}}}
+ else if(Math.hypot(px-P[held].x,py-P[held].y)>S*.33)held=-1}
+
+const VS=`attribute vec3 aPos;attribute vec4 aNrm;attribute vec4 aInf;
+uniform vec2 uRes,uLook;uniform float uS,uCx,uTop,uDpr,uTime,uFade,uDens,uCurR;
+uniform mat3 uRot;uniform vec3 uA0[6],uB0[6],uA1[6],uB1[6],uHead0,uHead1,uTrail[12],uHeld;uniform vec4 uHsq,uBurst;
+varying vec3 vC;
+float heatAt(vec2 q){float h=0.;
+ for(int i=0;i<12;i++){vec3 r=uTrail[i];h=max(h,r.z*(1.-smoothstep(0.,uCurR,length(q-r.xy))));}
+ if(uHeld.z>0.)h=max(h,1.-smoothstep(0.,uHeld.z,length(q-uHeld.xy)));
+ if(uBurst.w>0.)h=max(h,uBurst.w*(1.-smoothstep(0.,28.,abs(length(q-uBurst.xy)-uBurst.z))));
+ return h;}
+void cull(){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;vC=vec3(0.);}
+void main(){
+ int s=int(aInf.x*255.+.5);float t=aInf.y,tone=aInf.z,rnd=aInf.w;
+ vec3 bone=vec3(.925,.914,.875),hot=vec3(1.,.416,.24);
+ vec2 sp;float depth,size;vec3 col;
+ if(s==8){
+  sp=aPos.xy*uRes+vec2(sin(uTime*.25+rnd*40.),cos(uTime*.2+tone*60.+rnd*9.))*14.;
+  vec3 c0=uTrail[0];vec2 dd=sp-c0.xy;float L=length(dd);
+  sp+=dd/max(L,1.)*70.*(1.-smoothstep(0.,uCurR,L))*c0.z;
+  float h=heatAt(sp);
+  if(rnd>.4+h*.9){cull();return;}
+  depth=.95;size=(.9+fract(rnd*97.13))*uDpr;col=mix(bone*.42,hot,clamp(h*1.5,0.,1.))*uFade;
+ }else{
+  vec3 pw,nw=aNrm.xyz;
+  if(s<6){
+   vec3 A0=uA0[s],B0=uB0[s],A1=uA1[s],B1=uB1[s],x0=B0-A0,x1=B1-A1;
+   float st=max(1.,length(x1)/length(x0));vec2 d0=normalize(x0.xy),d1=normalize(x1.xy);
+   float c=d0.x*d1.x+d0.y*d1.y,sn=d0.x*d1.y-d0.y*d1.x;
+   vec3 rad=aPos-(A0+x0*t);rad.xy=vec2(c*rad.x-sn*rad.y,sn*rad.x+c*rad.y);
+   pw=A1+x1*t+rad*inversesqrt(st);nw.xy=vec2(c*nw.x-sn*nw.y,sn*nw.x+c*nw.y);
+  }else{
+   vec3 hr=aPos-uHead0;float al=dot(hr.xy,uHsq.xy);vec2 pr=hr.xy-uHsq.xy*al;
+   hr.xy=uHsq.xy*al*uHsq.z+pr/uHsq.z;pw=uHead1+hr;
+   if(s==7)pw.xy+=uLook*vec2(.012,.015);
+  }
+  vec3 pv=vec3(0.,.5,0.);pw=pv+uRot*(pw-pv);nw=uRot*nw;
+  if(nw.z<-.12){cull();return;}
+  float persp=3.2/(3.2-pw.z);
+  sp=vec2(uCx+pw.x*uS*persp,uTop+(.5+(pw.y-.5)*persp)*uS);
+  vec3 L=normalize(vec3(-.45,-.5,.75));
+  float lit=tone*(.2+.95*max(dot(nw,L),0.)+.55*pow(1.-max(nw.z,0.),3.));
+  float h=heatAt(sp);
+  if(rnd>lit*uDens+h*.7){cull();return;}
+  depth=clamp(-pw.z*1.4,-.95,.9);size=(1.+.8*fract(rnd*97.13))*uDpr*persp;
+  col=mix(bone*(.5+.5*clamp(lit,0.,1.)),hot,clamp(h*1.4,0.,1.))*uFade;
+ }
+ gl_Position=vec4(sp.x/uRes.x*2.-1.,1.-sp.y/uRes.y*2.,depth,1.);gl_PointSize=size;vC=col;
+}`;
+const FS='precision mediump float;varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}';
+
+function init(){
+ // geometry: surface samples on the gorilla's body parts, plus a layer of dust
+ const pos=new Float32Array(N*3),nrm=new Int8Array(N*4),inf=new Uint8Array(N*4),rn=Math.random;let sx,sy,sz,I=0;
+ const sph=()=>{let l;do{sx=rn()*2-1;sy=rn()*2-1;sz=rn()*2-1;l=sx*sx+sy*sy+sz*sz}while(l>1||l<.01);l=Math.sqrt(l);sx/=l;sy/=l;sz/=l};
+ const put=(x,y,z,nx,ny,nz,seg,t,tone)=>{const l=Math.hypot(nx,ny,nz)||1,i=I++;pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;nrm[i*4]=nx/l*127;nrm[i*4+1]=ny/l*127;nrm[i*4+2]=nz/l*127;inf[i*4]=seg;inf[i*4+1]=t*255;inf[i*4+2]=tone*255;inf[i*4+3]=rn()*255};
+ const ell=(x,y,z,rx,ry,rz,seg,t,tone)=>{sph();put(x+rx*sx,y+ry*sy,z+rz*sz,sx/rx,sy/ry,sz/rz,seg,t,tone)};
+ const tube=(ax,ay,bx,by,r0,r1,seg,tone)=>{const t=rn(),a=rn()*6.2832,c=Math.cos(a),s=Math.sin(a),r=r0+(r1-r0)*t;put(ax+(bx-ax)*t+c*r,ay+(by-ay)*t,s*r,c,0,s,seg,t,tone)};
+ const PT=[
+ [.22,()=>{const t=rn(),a=rn()*6.2832,c=Math.cos(a),s=Math.sin(a),rx=.2-.08*t,rz=(.115-.03*t)*(1+.18*Math.sin(3.1416*t)),y=.27+.35*t;
+   put(c*rx,y,s*rz,c/rx,0,s/rz,0,t,s>.2&&Math.abs(c*rx)<.09&&Math.abs(y-.4)<.09?.5:.8)}],
+ [.02,()=>tube(0,.27,0,.16,.07,.06,1,.78)],
+ [.12,()=>tube(-.17,.29,-.3,.84,.055,.045,2,.6)],[.12,()=>tube(.17,.29,.3,.84,.055,.045,3,.6)],
+ [.04,()=>ell(-.3,.86,0,.065,.065,.065,2,1,.92)],[.04,()=>ell(.3,.86,0,.065,.065,.065,3,1,.92)],
+ [.04,()=>ell(-.17,.29,0,.075,.07,.07,2,0,.72)],[.04,()=>ell(.17,.29,0,.075,.07,.07,3,0,.72)],
+ [.06,()=>tube(-.08,.6,-.12,.93,.055,.05,4,.65)],[.06,()=>tube(.08,.6,.12,.93,.055,.05,5,.65)],
+ [.03,()=>ell(-.12,.935,.03,.075,.03,.09,4,1,.55)],[.03,()=>ell(.12,.935,.03,.075,.03,.09,5,1,.55)],
+ [.17,()=>{sph();const x=.14*sx,y=.14+.125*sy,z=.12*sz,f=sz>.25;let tone=.88;
+   if(f){const fx=x/.095,fy=(y-.165)/.085;if(fx*fx+fy*fy<1)tone=.45;
+    for(const d of[-1,1]){const ex=(x-d*.05)/.028,ey=(y-.135)/.036;if(ex*ex+ey*ey<1)return}
+    if(y>.093&&y<.105&&Math.abs(x)<.085)tone=1;
+    if(Math.abs(x)<.035&&Math.abs(y-(.2-.012*(1-(x/.035)**2)))<.004)tone=.12}
+   put(x,y,z,sx/.14,sy/.125,sz/.12,6,0,tone)}],
+ [.01,()=>ell(-.15,.15,0,.04,.04,.02,6,0,.8)],[.01,()=>ell(.15,.15,0,.04,.04,.02,6,0,.8)],
+ [.03,()=>ell(0,.19,.09,.07,.05,.05,6,0,.55)],
+ [.0015,()=>ell(-.05,.135,.112,.014,.016,.012,7,0,1)],[.0015,()=>ell(.05,.135,.112,.014,.016,.012,7,0,1)]];
+ const cum=[];let tw=0;PT.forEach(p=>cum.push(tw+=p[0]));
+ while(I<NM){const r=rn()*tw;let k=0;while(cum[k]<r)k++;PT[k][1]()}
+ while(I<N)put(rn(),rn(),rn()*.6,0,0,1,8,0,.5);
+
+ const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return}
+ gl.useProgram(pr);
+ const buf=(arr,name,n,ty,norm)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,ty,norm,0,0)};
+ buf(pos,'aPos',3,gl.FLOAT,false);buf(nrm,'aNrm',4,gl.BYTE,true);buf(inf,'aInf',4,gl.UNSIGNED_BYTE,true);
+ const u={};['uRes','uLook','uS','uCx','uTop','uDpr','uTime','uFade','uDens','uCurR','uRot','uA0','uB0','uA1','uB1','uHead0','uHead1','uTrail','uHeld','uHsq','uBurst'].forEach(n=>u[n]=gl.getUniformLocation(pr,n));
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.clearColor(.043,.047,.039,1);
+ const A0=new Float32Array([0,.27,0,0,.27,0,-.17,.29,0,.17,.29,0,-.08,.6,0,.08,.6,0]),B0=new Float32Array([0,.62,0,0,.16,0,-.3,.84,0,.3,.84,0,-.12,.93,0,.12,.93,0]),
+  A1=new Float32Array(18),B1=new Float32Array(18),TR=new Float32Array(36),hist=[];let t0=-1;
+ gl.uniform3fv(u.uA0,A0);gl.uniform3fv(u.uB0,B0);gl.uniform3f(u.uHead0,0,.14,0);
+
+ const draw=ts=>{
+  const t=ts*.001;if(t0<0)t0=t;
+  px+=(tx-px)*.12;py+=(ty-py)*.12;lx=clamp((px-cx)/(W*.5),-1,1);ly=clamp((py-(top+S*.15))/(H*.5),-1,1);
+  const dt=Math.min(.033,(ts-last)/1000||.016);last=ts;grab();step(dt/2,t);step(dt/2,t);
+  const b=P.map((q,i)=>{const x=(q.x-cx)/S,y=(q.y-top)/S;return[x,y,Math.min(.22,Math.hypot(x-RB[i][0],y-RB[i][1])*.7)]}),[a,h,hd,hl,hr,fl,fq]=b;
+  A1.set([a[0],a[1],a[2],a[0],a[1],a[2],a[0]-.17,a[1]+.02,a[2],a[0]+.17,a[1]+.02,a[2],h[0]-.08,h[1]-.02,h[2],h[0]+.08,h[1]-.02,h[2]]);
+  B1.set([h[0],h[1],h[2],hd[0],hd[1]+.02,hd[2],...hl,...hr,...fl,...fq]);
+  const ox=hd[0]-a[0],oy=hd[1]-(a[1]-.13),D=Math.hypot(ox,oy);
+  const yaw=lx*.5+Math.sin(t*.6)*.05,pit=-ly*.12,c=Math.cos(yaw),s=Math.sin(yaw),ct=Math.cos(pit),st=Math.sin(pit);
+  hist.unshift(px<-900?[-1e4,-1e4]:[px,py]);hist.length=Math.min(hist.length,24);
+  for(let k=0;k<12;k++){const e=hist[k*2]||[-1e4,-1e4];TR[k*3]=e[0];TR[k*3+1]=e[1];TR[k*3+2]=Math.pow(1-k/12,1.6)}
+  const ba=t-burst[2];
+  gl.uniform2f(u.uRes,W,H);gl.uniform2f(u.uLook,lx,ly);gl.uniform1f(u.uS,S);gl.uniform1f(u.uCx,cx);gl.uniform1f(u.uTop,top);
+  gl.uniform1f(u.uDpr,dpr);gl.uniform1f(u.uTime,t);gl.uniform1f(u.uFade,1-.55*Math.min(1,scrollY/(H*.9)));gl.uniform1f(u.uDens,dens);gl.uniform1f(u.uCurR,Math.min(W,H)*.16);
+  gl.uniformMatrix3fv(u.uRot,false,[c,st*s,-ct*s,0,ct,st,s,-st*c,ct*c]);
+  gl.uniform3fv(u.uA1,A1);gl.uniform3fv(u.uB1,B1);gl.uniform3f(u.uHead1,hd[0],hd[1],hd[2]);
+  gl.uniform4f(u.uHsq,D>1e-4?ox/D:1,D>1e-4?oy/D:0,1+Math.min(.4,D*1.2),0);
+  gl.uniform3fv(u.uTrail,TR);gl.uniform3f(u.uHeld,held>=0?P[held].x:0,held>=0?P[held].y:0,held>=0?S*.1:0);
+  gl.uniform4f(u.uBurst,burst[0],burst[1],ba*1100,ba<1?1-ba:0);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const ramp=1-Math.pow(1-clamp((t-t0)/2.4,0,1),3);
+  gl.drawArrays(gl.POINTS,0,Math.floor(NM*ramp));gl.drawArrays(gl.POINTS,NM,N-NM);
+  requestAnimationFrame(draw)};
+ requestAnimationFrame(draw);
+}
+setTimeout(init,40);
+})();
+</script>
+</body>
+</html>
